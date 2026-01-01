@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacteer Ons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Link voor de iconen (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-bg: #1a1a2e;
+            --text-color: #e94560; /* Deze kleur wordt nu minder prominent gebruikt */
+            --light-text: #f0f0f0;
+            --button-bg: linear-gradient(90deg, #e94560, #ff7675);
+            --button-hover-bg: linear-gradient(90deg, #ff7675, #e94560);
+            --font-family: 'Poppins', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 16px; scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-family);
+            background-image: url('https://images.pexels.com/photos/325185/pexels-photo-325185.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--light-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        /* Styling voor de home knop */
+        .home-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(22, 33, 62, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--light-text);
+            font-size: 1.2rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .home-button:hover {
+            background: rgba(22, 33, 62, 0.7);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-container {
+            background: rgba(22, 33, 62, 0.5);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        /* Kleur van de titel is aangepast */
+        h1 {
+            color: var(--light-text);
+            text-align: center; margin-bottom: 8px; font-weight: 600; font-size: 1.1rem;
+        }
+        
+        p { text-align: center; margin-bottom: 25px; font-weight: 300; font-size: 0.9rem; }
+        .form-group { margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: 400; font-size: 0.80rem; }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: var(--light-text);
+            font-family: var(--font-family);
+            font-size: 0.7rem;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        input::placeholder, textarea::placeholder { color: rgba(240, 240, 240, 0.6); }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--text-color);
+            box-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+
+        textarea { resize: vertical; }
+        button[type="submit"] {
+            width: 100%; padding: 4px; border: none; border-radius: 10px; background: var(--button-bg); color: white;
+            font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease, transform 0.2s ease;
+        }
+        button[type="submit"]:hover { background: var(--button-hover-bg); transform: translateY(-2px); }
+        button[type="submit"]:disabled { background: #555; cursor: not-allowed; }
+        #form-status {
+            text-align: center; margin-top: 15px; font-weight: 600; font-size: 0.95rem; height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BELANGRIJK: Vervang "uw-homepage-url-hier.html" door de link naar uw eigen homepagina -->
+    <a href="uw-homepage-url-hier.html" class="home-button" aria-label="Home">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <div class="contact-container">
+        <form id="contact-form">
+            <h1>İletişim Form</h1>
+            <p>Sorularınız mı var? Formu doldurun.</p>
+            <div class="form-group">
+                <label for="name">İsim</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-posta</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Mesaj</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" id="submit-btn">Mesaj Gönder</button>
+            <p id="form-status"></p>
+        </form>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const formStatus = document.getElementById('form-status');
+        const workerUrl = 'https://turiscontact.turistv3workersdev.workers.dev'; 
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Gönderiliyor...';
+            formStatus.innerText = '';
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                const response = await fetch(workerUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                const result = await response.json();
+                if (response.ok && result.success) {
+                    formStatus.style.color = '#2ecc71';
+                    formStatus.innerText = 'Mesaj başarıyla gönderildi! Teşekkürler.';
+                    contactForm.reset();
+                    
+                    // Scrollt soepel naar de bovenkant van de pagina na succes
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    setTimeout(() => {
+                        formStatus.innerText = '';
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = 'Mesaj Gönder';
+                    }, 3000);
+                } else {
+                    throw new Error(result.message || 'Er is een onbekende fout opgetreden.');
+                }
+            } catch (error) {
+                formStatus.style.color = '#e74c3c';
+                formStatus.innerText = `Fout: ${error.message}`;
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Mesaj Gönder';
+            }
+        });
+    });
+    </script>
+</body>
+</html>
